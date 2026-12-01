@@ -1,0 +1,25 @@
+#!/bin/sh
+# Pre-update hook, run as root by sunshine-update before pacman touches anything: bring the repository signing keys up to
+# date (repo-keys sync). Exit status 0: the update may go on. Anything else: stop, something is wrong with what the
+# repository serves. pacman keeps checking every signature either way.
+CHANNELS=${SUNSHINE_CHANNELS:-/usr/share/sunshine/channels.conf}
+channel() { sed -n "s/^$1=//p" "$CHANNELS" 2>/dev/null | tail -n 1; }
+url=${SUNSHINE_REPO_URL:-$(channel SUNSHINE_REPO_URL)}
+ring=$(channel SUNSHINE_KEYRING)
+if [ -z "$url" ] || [ -z "$ring" ]; then
+  echo "Sunshine keys: $CHANNELS is missing or incomplete (reinstall sunshine-keyring); keys not refreshed." >&2
+  exit 0
+fi
+"${REPO_KEYS:-/usr/bin/repo-keys}" sync --name sunshine --url "$url" \
+  --populate-trusted "${SUNSHINE_KEYRING_DIR:-/usr/share/pacman/keyrings}/$ring-trusted"
+rc=$?
+case $rc in
+  0) exit 0 ;;
+  3) echo "Sunshine keys: the repository could not be reached; the keys already trusted stay." >&2; exit 0 ;;
+  6|7) echo "Sunshine keys: could not refresh the keys on this system (see above); pacman still checks every signature." >&2
+       exit 0 ;;
+  4) echo "Sunshine keys: the key statement of the repository was REFUSED. Nothing changed. Try again later; if it stays, report it." >&2 ;;
+  5) echo "Sunshine keys: the repository database is NOT signed by a trusted key. Nothing changed. Try again later (a release may be uploading); if it stays, report it." >&2 ;;
+  *) echo "Sunshine keys: the key check failed (status $rc)." >&2 ;;
+esac
+exit "$rc"
