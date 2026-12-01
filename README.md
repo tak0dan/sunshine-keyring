@@ -11,3 +11,6 @@ The one source of Sunshine OS update trust:
 
 Changing keys: publish a key statement first (`repo-keys statement`, see the repo-keys package), then ship the same
 change here. `tests/run.sh` checks that the files agree.
+
+`release/lib.sh` is not installed: the release scripts of `sunshineos-repo` and SunshineOS source it (checkout path in
+`SUNSHINE_KEYRING_SRC`), so addresses, pins and the signing rules are not written a second time.
