@@ -3,3 +3,5 @@
 # a key statement signed by a key trusted here. Local additions: /etc/repo-keys/sunshine.pins
 # SunshineOS Repository Signing 2026
 E748DE96A5233ECCEA291583D3967EB8630509CB
+# SunshineOS Repository Signing 2026-B (created on the release machine; the unified key is on the TODO list)
+79E9CC8785123550DA3A8DD907A5CF31B9E0AC54
