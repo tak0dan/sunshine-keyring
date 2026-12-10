@@ -16,6 +16,10 @@ for v in SUNSHINE_REPO_URL SUNSHINE_TOOLS_URL; do
   grep -Eq "^$v=https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/releases/download/[A-Za-z0-9._-]+$" channels.conf || bad "$v is missing or malformed"
 done
 grep -q "pacman-key --populate $ring\$" sunshine-keyring.install || bad "the install script populates another keyring than channels.conf names"
+grep -qx 'SUNSHINE_REPO_URL=https://github.com/tak0dan/sunshineos-repo/releases/download/repo-2026c' channels.conf || bad "the repository channel is not repo-2026c"
+grep -qx 'E748DE96A5233ECCEA291583D3967EB8630509CB' pins/sunshine.pins || bad "2026 key was removed"
+grep -qx '79E9CC8785123550DA3A8DD907A5CF31B9E0AC54' pins/sunshine.pins || bad "2026-B key was removed"
+grep -qx '3C3DAF1291CF343D16E2C11C606C659613D69B87' pins/sunshine.pins || bad "2026-C fingerprint is not pinned"
 sh -n hooks/10-repo-keys || bad "hook syntax"
 [ $fail = 0 ] && echo "sunshine-keyring: consistent"
 exit $fail

@@ -1,7 +1,6 @@
 # sunshine-keyring
 
-Current version: 2026.12.02. Repository keys: `E748DE96A5233ECCEA291583D3967EB8630509CB` and `79E9CC8785123550DA3A8DD907A5CF31B9E0AC54` (2026-B, signs the packages built after 2026-12-09); channels `repo-2026` (packages) and
-`tools-2026` (tools). Systems that trust the earlier key need a transition package, which is not published yet.
+Current version: 2026.12.10. Repository keys: `E748DE96A5233ECCEA291583D3967EB8630509CB`, `79E9CC8785123550DA3A8DD907A5CF31B9E0AC54` (2026-B), and `3C3DAF1291CF343D16E2C11C606C659613D69B87` (2026-C). The repository channel is `repo-2026c`; tools remain on `tools-2026`.
 
 The one source of Sunshine OS update trust:
 
