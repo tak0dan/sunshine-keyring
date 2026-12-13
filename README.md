@@ -1,6 +1,6 @@
 # sunshine-keyring
 
-Current version: 2026.12.10. Repository keys: `E748DE96A5233ECCEA291583D3967EB8630509CB`, `79E9CC8785123550DA3A8DD907A5CF31B9E0AC54` (2026-B), and `3C3DAF1291CF343D16E2C11C606C659613D69B87` (2026-C). The repository channel is `repo-2026c`; tools remain on `tools-2026`.
+Current version: 2026.12.12. Repository and tools use the 2026-D signing key `D529E172B85954614BE625CDA74372511A583EBA`, on `repo-2026d` and `tools-2026d`. The first repository statement revokes the lost 2026-C key `3C3DAF1291CF343D16E2C11C606C659613D69B87`.
 
 The one source of Sunshine OS update trust:
 
@@ -12,7 +12,8 @@ The one source of Sunshine OS update trust:
 | `hooks/10-repo-keys` | `/usr/lib/sunshine/pre-update.d/`: run by `sunshine-update` before pacman |
 
 Changing keys: publish a key statement first (`repo-keys statement`, see the repo-keys package), then ship the same
-change here. `tests/run.sh` checks that the files agree.
+change here. The old `repo-2026c` channel is frozen: installations still on it cannot follow the new trust root because
+the 2026-C signing passphrase is unavailable. `tests/run.sh` checks that the files agree.
 
 `release/lib.sh` is not installed: the release scripts of `sunshineos-repo` and SunshineOS source it (checkout path in
 `SUNSHINE_KEYRING_SRC`), so addresses, pins and the signing rules are not written a second time.

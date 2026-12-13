@@ -1,9 +1,5 @@
 # Keys that may sign the [sunshine] repository and the Sunshine tools releases (full fingerprints, one per line).
 # This file is the root of trust on installed systems: a key gets in only through a new sunshine-keyring package or
 # a key statement signed by a key trusted here. Local additions: /etc/repo-keys/sunshine.pins
-# SunshineOS Repository Signing 2026
-E748DE96A5233ECCEA291583D3967EB8630509CB
-# SunshineOS Repository Signing 2026-B (created on the release machine; the unified key is on the TODO list)
-79E9CC8785123550DA3A8DD907A5CF31B9E0AC54
-# SunshineOS Repository Signing 2026-C
-3C3DAF1291CF343D16E2C11C606C659613D69B87
+# SunshineOS Repository Signing 2026-D
+D529E172B85954614BE625CDA74372511A583EBA
