@@ -21,5 +21,7 @@ grep -qx 'SUNSHINE_TOOLS_URL=https://github.com/tak0dan/sunshine-tools/releases/
 grep -qx 'D529E172B85954614BE625CDA74372511A583EBA' pins/sunshine.pins || bad "2026-D fingerprint is not pinned"
 grep -q '3C3DAF1291CF343D16E2C11C606C659613D69B87' pins/sunshine.pins && bad "revoked 2026-C key remains pinned"
 sh -n hooks/10-repo-keys || bad "hook syntax"
+[ -x tests/test_recovery_hook.sh ] || bad "recovery hook integration test is missing or not executable"
+tests/test_recovery_hook.sh || bad "recovery hook integration failed"
 [ $fail = 0 ] && echo "sunshine-keyring: consistent"
 exit $fail

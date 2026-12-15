@@ -18,8 +18,20 @@ case $rc in
   3) echo "Sunshine keys: the repository could not be reached; the keys already trusted stay." >&2; exit 0 ;;
   6|7) echo "Sunshine keys: could not refresh the keys on this system (see above); pacman still checks every signature." >&2
        exit 0 ;;
-  4) echo "Sunshine keys: the key statement of the repository was REFUSED. Nothing changed. Try again later; if it stays, report it." >&2 ;;
-  5) echo "Sunshine keys: the repository database is NOT signed by a trusted key. Nothing changed. Try again later (a release may be uploading); if it stays, report it." >&2 ;;
+  4|5)
+    # Older installs can have only the revoked 2026-C pin. The updater's
+    # recovery path pins the exact 2026-D fingerprint, then delegates trust
+    # validation and pacman-key local signing to repo-keys. Failed validation
+    # leaves the previous local pin file and trust state in place.
+    if "${SUNSHINE_UPDATE_BIN:-/usr/bin/sunshine-update}" --repair-current-repo-trust; then
+      exit 0
+    fi
+    if [ "$rc" = 4 ]; then
+      echo "Sunshine keys: the repository statement was refused and pinned-key recovery failed. Nothing was changed." >&2
+    else
+      echo "Sunshine keys: the repository database did not verify and pinned-key recovery failed. Nothing was changed." >&2
+    fi
+    ;;
   *) echo "Sunshine keys: the key check failed (status $rc)." >&2 ;;
 esac
 exit "$rc"
