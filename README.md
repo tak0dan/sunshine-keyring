@@ -1,3 +1,5 @@
+[English](README.md) | [Українська](README.uk.md) | [Español](README.es.md) | [Français](README.fr.md)
+
 # sunshine-keyring
 
 Current version: 2026.12.15. Repository and tools use the 2026-D signing key `D529E172B85954614BE625CDA74372511A583EBA`, on `repo-2026d` and `tools-2026d`. The first repository statement revokes the lost 2026-C key `3C3DAF1291CF343D16E2C11C606C659613D69B87`.
