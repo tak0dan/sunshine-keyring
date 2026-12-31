@@ -2,7 +2,7 @@
 
 # sunshine-keyring
 
-Current version: 2026.12.15. Repository and tools use the 2026-D signing key `D529E172B85954614BE625CDA74372511A583EBA`, on `repo-2026d` and `tools-2026d`. The first repository statement revokes the lost 2026-C key `3C3DAF1291CF343D16E2C11C606C659613D69B87`.
+Current version: 2026.12.31. Repository and tools use the 2026-D signing key `D529E172B85954614BE625CDA74372511A583EBA`, on `repo-2026d` and `tools-2026d`. The first repository statement revokes the lost 2026-C key `3C3DAF1291CF343D16E2C11C606C659613D69B87`. Four spare signing keys 2026-E1 to E4 are pinned too (`AD58505A08F7C325CC2C9496A0C2463DF066CBAF`, `419BB4D4FB37D12368561FD644F5F1932BA97882`, `651622D3032B01332C4A3C50C15FA0F3098D9045`, `2D02D512B11CE348129D42793B5237161B56F2BD`); packages stay signed by 2026-D. Key statement serial 2 adds them for systems that already have this package's predecessor.
 
 The one source of Sunshine OS update trust:
 
