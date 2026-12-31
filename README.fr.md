@@ -2,7 +2,7 @@
 
 # sunshine-keyring
 
-Version actuelle : 2026.12.15. Le dépôt et les outils utilisent la clé de signature 2026-D `D529E172B85954614BE625CDA74372511A583EBA`, sur `repo-2026d` et `tools-2026d`. La première déclaration du dépôt révoque la clé 2026-C perdue `3C3DAF1291CF343D16E2C11C606C659613D69B87`.
+Version actuelle : 2026.12.31. Le dépôt et les outils utilisent la clé de signature 2026-D `D529E172B85954614BE625CDA74372511A583EBA`, sur `repo-2026d` et `tools-2026d`. La première déclaration du dépôt révoque la clé 2026-C perdue `3C3DAF1291CF343D16E2C11C606C659613D69B87`. Quatre clés de réserve 2026-E1 à E4 sont aussi épinglées (`AD58505A08F7C325CC2C9496A0C2463DF066CBAF`, `419BB4D4FB37D12368561FD644F5F1932BA97882`, `651622D3032B01332C4A3C50C15FA0F3098D9045`, `2D02D512B11CE348129D42793B5237161B56F2BD`) ; les paquets restent signés par 2026-D. La déclaration de clés n° 2 les ajoute aux systèmes qui ont déjà le paquet précédent.
 
 L'unique source de confiance pour les mises à jour de Sunshine OS :
 

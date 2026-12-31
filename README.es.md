@@ -2,7 +2,7 @@
 
 # sunshine-keyring
 
-Versión actual: 2026.12.15. El repositorio y las herramientas usan la clave de firma 2026-D `D529E172B85954614BE625CDA74372511A583EBA`, en `repo-2026d` y `tools-2026d`. La primera declaración del repositorio revoca la clave 2026-C perdida `3C3DAF1291CF343D16E2C11C606C659613D69B87`.
+Versión actual: 2026.12.31. El repositorio y las herramientas usan la clave de firma 2026-D `D529E172B85954614BE625CDA74372511A583EBA`, en `repo-2026d` y `tools-2026d`. La primera declaración del repositorio revoca la clave 2026-C perdida `3C3DAF1291CF343D16E2C11C606C659613D69B87`. También están fijadas cuatro claves de reserva 2026-E1 a E4 (`AD58505A08F7C325CC2C9496A0C2463DF066CBAF`, `419BB4D4FB37D12368561FD644F5F1932BA97882`, `651622D3032B01332C4A3C50C15FA0F3098D9045`, `2D02D512B11CE348129D42793B5237161B56F2BD`); los paquetes siguen firmados con 2026-D. La declaración de claves n.º 2 las añade en los sistemas que ya tienen el paquete anterior.
 
 La única fuente de confianza para las actualizaciones de Sunshine OS:
 
